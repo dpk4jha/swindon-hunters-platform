@@ -1,0 +1,18 @@
+# Project overview
+**Product:** Swindon Hunters Digital Platform  
+**Domain:** swindonhunters.co.uk  
+**Owner / solo developer:** Deepak Jha  
+**Club:** Swindon Hunters Cricket Club, Swindon, UK  
+**Current scale:** Three WCCL league teams in different divisions; approximately 40+ members.
+
+## Purpose
+Create an engaging public club website, practical member-management PWA and later native apps. Help recruit players, communicate news, manage availability and team selection, publish fixtures/results, and collect and reconcile fees. Initially built voluntarily for this club, with optional future multi-club adoption.
+
+## Constraints
+Lowest practical recurring cost; existing Hostinger Business hosting through Jan 2028; one developer using GitHub Copilot to generate code; strong security and reliable payment records; simple maintenance; cloud portability and future growth.
+
+## Product audiences
+Visitors/prospective members, registered players, captains, treasurer, club editors, committee/admins, and eventual other clubs.
+
+## Out of scope for initial MVP
+Custom cricket scoring engine, full chat system, automatic AI team selection, complex multi-club onboarding, native app-store releases.

@@ -1,0 +1,4 @@
+# Design system brief
+Mobile-first, friendly community-cricket identity; real club colours/logo to be confirmed. Do not invent official branding. Strong Join Us CTA and clear upcoming fixtures/results on homepage. Public navigation: Home, Teams, Fixtures & Results, News, Gallery, Events, Join Us, About. Member navigation: Dashboard, Matches, Availability, Fees, Announcements, Profile. Captain: Availability, Selection, Fee Status. Treasurer: Verification Queue, Outstanding, Reconciliation, Exports.
+
+Reusable patterns: fixture card, team card, status badge, payment obligation card, approval queue row, accessible forms, empty/loading/error states, responsive tables, photo gallery. WCAG 2.2 AA target; keyboard navigation, contrast, screen reader labels and touch targets. Prototype with labelled synthetic data. Human review of AI-generated assets and reports.

@@ -1,0 +1,16 @@
+# ADR-001: Hosting strategy
+**Status:** Proposed / not accepted
+
+## Context
+Hostinger Business is paid through Jan 2028. GCP Cloud Run may fit free usage allowances and offers container deployment, revisions and autoscaling. One developer prioritises cost, simplicity, security and portability.
+
+## Options
+A. Hostinger managed Node.js deployment + Supabase Free.
+B. GCP Cloud Run container + Supabase Free.
+C. Other clouds later using portable Docker.
+
+## Decision
+Not yet decided. Run a proof of concept with identical application, auth and basic member workflow; measure setup time, deployment complexity, latency/cold start, logging, cost and recovery.
+
+## Acceptance criteria
+No unexpected fixed charges, reproducible deployment, reliable auth, viable backups, sufficient public SEO, basic observability and safe secrets management.

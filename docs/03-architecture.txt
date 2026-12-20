@@ -1,0 +1,23 @@
+# Architecture: provisional
+## Application
+Next.js + TypeScript + React, Tailwind CSS, responsive PWA. Next.js backend API layer consumed by web and future Expo clients. Portable Docker image; GitHub Actions CI/CD.
+
+## Data and identity
+Supabase Free PostgreSQL and Supabase Auth are preferred for initial development; business logic behind application services and API boundaries. Consider Prisma/Drizzle after proof of concept. Club-owned records scoped by club_id; PostgreSQL RLS plus server-side authorisation and isolation tests.
+
+## Hosting candidates
+1. GCP Cloud Run: preferred candidate, subject to measured free-tier cost, cold starts, logging/networking and billing safeguards.
+2. Existing Hostinger Business Web Hosting through Jan 2028: alternative if supported Node.js deployment fits.
+3. AWS/Azure later via container portability.
+
+## Media
+Cloudflare R2 candidate, using a storage adapter; evaluate free limits and operational simplicity. No local container filesystem for persistent uploads.
+
+## External integrations
+Play-Cricket via server-side adapter; Stripe Checkout and signed webhooks; email service selected later.
+
+## Deployment principles
+Stateless API, no embedded secrets, environment-based configuration, automated tests, migration rollback plans, backups/restores, health checks, budget alerts. Free tiers are not guaranteed uninterrupted production services.
+
+## Open decisions
+Hostinger vs Cloud Run proof of concept; database ORM; storage provider; auth session design; email/push provider; deployment environment split; app-store timeline.

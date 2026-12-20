@@ -1,0 +1,15 @@
+# Decision register
+| Topic | Current position | Status | Next action |
+|---|---|---|---|
+| Club/domain | Swindon Hunters; swindonhunters.co.uk | Confirmed | None |
+| Three teams/WCCL/40+ members | Initial club context | Confirmed | Verify current rosters before launch |
+| Solo AI-assisted development | Microsoft 365 Copilot planning; GitHub Copilot implementation | Confirmed | Set up agent and repo |
+| Hostinger Business through Jan 2028 | Existing asset | Confirmed | Validate Node.js deployment support |
+| Web-first PWA | Next.js/TypeScript | Preferred | Prototype SEO/mobile |
+| Native apps | Expo later | Future | Reassess after MVP |
+| Database/auth | Supabase Free PostgreSQL/Auth | Preferred | Test limits, pause/backup risks |
+| Hosting | GCP Cloud Run vs Hostinger | Open | Deploy and measure PoC |
+| Storage | Cloudflare R2 | Provisional | Validate costs and access |
+| Payments | Stripe + treasurer-verified bank transfers | Required | Define fee model |
+| Multi-tenancy | Shared app with club isolation | Preferred | Security design/test |
+| Cricket data | Play-Cricket official API/widgets | Preferred | Confirm access |

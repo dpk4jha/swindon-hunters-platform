@@ -1,0 +1,21 @@
+# Functional requirements
+## Public website
+Home, About, Join Us enquiry, three team pages, WCCL divisions, fixtures/results, official scorecard links, league tables, consent-based player profiles/stats, news/match reports, galleries, training/grounds, social events, sponsors, contact, privacy/safeguarding policies. Mobile-first and SEO-friendly.
+
+## Member PWA
+Registration/login, profile, upcoming fixtures, availability (yes/no/maybe with deadlines), team selections and notifications, personal fees/history, announcements, events, personal official stats where available.
+
+## Captain
+See cross-team availability subject to club permissions, select XI and reserves, publish selections, track match fee obligations, send reminders; cannot approve own unverified bank transfer claims or edit verified receipts.
+
+## Treasurer
+Define match/membership fees, see expected/received/outstanding amounts, review member bank transfer declarations, verify/reject/request clarification, record cash/manual receipts, refunds, waivers and partial payments, export reconciliation and audit records.
+
+## Administrator/editor
+Club/team membership and roles, club settings, content moderation, gallery consent, public news and event management.
+
+## Integrations
+Play-Cricket API/widgets where access granted; Stripe hosted Checkout/webhooks; email and later push notifications. Do not duplicate official scoring data unnecessarily.
+
+## Future
+Native Android/iOS via Expo; multi-club onboarding and branding; AI draft reports/captions and club assistant with human review.

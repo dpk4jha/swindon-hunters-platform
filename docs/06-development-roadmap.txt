@@ -1,0 +1,15 @@
+# Development roadmap (proposed, not committed)
+## Phase 0: decisions and proof of concept
+Validate Hostinger vs GCP Cloud Run deployment, Supabase connectivity, auth, SEO, cost/budget and backup strategy.
+## Phase 1: public website MVP
+Home, teams, fixtures/results links, Join Us, news, contact, branding, privacy.
+## Phase 2: member operations
+Auth, profiles, fixtures, availability, captain selection, announcements, role tests.
+## Phase 3: finance
+Fee definitions/obligations, bank transfer claims and treasurer approval, Stripe Checkout/webhooks, exports and reconciliation.
+## Phase 4: cricket integrations and engagement
+Play-Cricket integration, scorecards/stats, galleries, events, notifications, AI-assisted draft reports.
+## Phase 5: expansion
+Multi-club onboarding, custom domains, native Expo apps, more advanced operations.
+
+Each feature requires user story, acceptance criteria, UX states, access controls, synthetic fixtures, automated tests, cost impact and deployment checklist. Do not deploy finance workflows without production-readiness review.

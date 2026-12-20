@@ -1,0 +1,9 @@
+# Security and privacy requirements
+- UK GDPR, data minimisation, transparent privacy notices, retention/deletion process and consent for public photos/player profiles; extra care for minors and safeguarding.
+- Supabase Auth and secure sessions; least-privilege role model for visitor/member/captain/editor/treasurer/admin.
+- Enforce club-scoped API authorisation and PostgreSQL RLS; automated negative cross-tenant tests.
+- No credentials or real member/payment data in source, prompts or synthetic fixtures; secrets in managed configuration.
+- Stripe webhook signature verification, idempotency, audit logging and treasurer-only bank transfer approvals.
+- Secure uploads, file type/size validation, private document access, backups and tested restoration.
+- Rate limiting, input validation, dependency scanning, logs without sensitive data, incident/recovery runbook.
+- Production readiness gate: test access control, reconciliation, backups, data export, monitoring and failure recovery.
