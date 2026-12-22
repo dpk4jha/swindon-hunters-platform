@@ -10,7 +10,7 @@ Public pages: Home, About, three team pages, Fixtures, Results, News and announc
 - Swindon Hunters 2: WCCL Division 8; captain Anirudh; home Grittleton Cricket Ground.
 - Swindon Hunters 3: WCCL Division 10; captain Sujay; home Croft Cricket Ground, Swindon.
 
-Captain surnames, contact details and training schedules remain unconfirmed.
+Saturday league captain surnames, contact details and training schedules remain unconfirmed.
 
 ### Homepage
 
@@ -25,8 +25,17 @@ Captain surnames, contact details and training schedules remain unconfirmed.
 
 Display team name, confirmed 2027 division, captain, home ground and approved team photograph. Fixtures, results, scorecard links and player information should appear where available. Do not invent teams, player records or achievements.
 
+### Competition formats
+
+- Organise the Teams page with accessible, responsive tabs: Saturday League (3), T20 (1) and Indoor (1), with Saturday League selected by default. Preserve the three confirmed WCCL team details.
+- **T20:** Swindon Hunters participates in the Last Man Stands (LMS) **Swindon Sunday League**, an 8-a-side amateur T20 social cricket competition in Swindon, Wiltshire, UK. Link to the [official LMS team profile](https://www.lastmanstands.com/lms-cricket-team/16119) and [league fixtures and results](https://www.lastmanstands.com/lms-cricket-league/home/1818/182).
+- **Indoor:** Swindon Hunters participates in the **Swindon Indoor Cricket League**, organised by **Swindon Indoor Cricket Association (SICA)**. Captain: [Srinivas Panguluri](https://swindonhunters.play-cricket.com/player_stats/batting/7132839?rule_type_id=328); format: indoor cricket; season: winter. Croft Sports Centre, Swindon is one of the competition venues, not necessarily every match's venue. Link to the [official team profile](https://swindonhunters.play-cricket.com/Teams/253742), [competition details](https://swindonhunters.play-cricket.com/teams_comps_divisions/253742) and [organising association](https://swindonindoorca.play-cricket.com/).
+- Open external competition and profile links in a new tab. Do not invent captains, divisions, rosters, fixtures, results or achievements.
+- Keep competitions distinct from team participation; do not infer shared squads or duplicate player identities across competitions.
+
 ### Fixtures and results
 
+- Present the same competition-format filters, preserving honest empty states and official external links where supplied. External links do not constitute a connected fixture feed.
 - Investigate official Play-Cricket API/widget access and WCCL-approved data access.
 - Do not assume API access or scrape restricted websites.
 - Support fixtures by team/season and publication of opponents, dates, venues, results and official scorecard links.

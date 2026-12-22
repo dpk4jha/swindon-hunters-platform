@@ -440,6 +440,9 @@ Phase 1 adds public presentation and content-management requirements while prese
 ### Data and services
 
 - Version-controlled public seed models may support initial launch content.
+- The current Teams and Fixtures & Results tabs use static competition-format records and separate participation entries in the web application. Saturday team details remain unchanged; the T20 and indoor entries do not imply shared squads or create player records.
+- A proposed, unapplied web-app migration, `202612220001_competitions.sql`, adds a separate public-read LMS league identity. The website does not yet read that table and no team-to-competition or player-to-participation relationship is implemented. Review migration history, RLS/grants and data consistency before approving any application; do not assume the migration is deployed.
+- Future database-backed participation must preserve existing team-slug assignments and content permissions, represent competition and participation separately, reuse player identities, and include appropriate club-scoped authorisation and isolation tests. No database changes are authorised by this documentation update.
 - Database-backed news, galleries, events, teams and sponsors are proposed behind application services rather than route-handler business logic.
 - External persistent object storage is mandatory for uploaded media.
 - Cloudflare R2 remains provisional and must not be assumed.

@@ -97,7 +97,7 @@ No credential is committed or exposed to browser code. No paid resource is activ
 - Content mutations pass server-side role/team checks.
 - Production build and test suites report actual results.
 
-### Phase 1B validation baseline — 2026-12-20
+### Phase 1B validation baseline — 2026-12-20 (historical)
 
 - Enquiry, scheduling and gallery unit tests: 34 tests passed across 9 test files.
 - Lint: passed.
@@ -105,13 +105,51 @@ No credential is committed or exposed to browser code. No paid resource is activ
 - Production build: passed.
 - `/api/enquiries`, `/admin/content` and public form routes compiled successfully.
 
-The implementation remains pending live Supabase, Supabase Auth, Hostinger SMTP credentials and Cloudflare R2 configuration. No public deployment or paid service activation occurred.
+At this baseline, live Supabase, Supabase Auth, Hostinger SMTP credentials and Cloudflare R2 configuration were pending. See the later progress update below for the current reported enquiry status.
+
+### Phase 1B progress and review checklist — 2026-12-21
+
+**Overall: in progress; Phase 1B is not complete.** The owner reports that the enquiry form now works, following a reported remote database update and Turnstile configuration. This is a user report, not independent confirmation of every form, delivery outcome or deployment setting. No deployment, database update or live-service test was performed as part of this documentation update.
+
+| Area | Current status and review |
+|---|---|
+| Public pages | Homepage, About, three team pages, fixtures/results, news, gallery, events, Join, Contact, sponsors, privacy and safeguarding routes exist. Review wording, team details, navigation, responsive layouts and accessibility. |
+| Fixtures and results | Public page provides a configurable Play-Cricket link or an empty state; no official data integration is implemented. Confirm the configured link and official source permissions. |
+| News and sponsors | Public pages use explicitly labelled synthetic records, not a live publishing system. Replace previews with approved material before public launch. |
+| Gallery and events | Public routes currently show empty states; they do not provide managed albums or event publishing. |
+| Enquiries | Contact, Join and Sponsorship forms use a server API, validation, Supabase persistence and Hostinger SMTP notification status. Owner reports the form works; independently verify all three forms, database records and email delivery with synthetic data. SMTP failure preserves the enquiry. |
+| Enquiry abuse controls | Turnstile, honeypot, bounded input, shared database-backed global/email limits, duplicate detection and notification throttling are implemented. Verify the deployed configuration and abuse cases. Per-IP limiting is not enabled because proxy trust is unverified; global limits can temporarily affect legitimate visitors. |
+| Notification recovery and retention | Failed or suppressed notifications are stored but are not automatically retried or summarised. An authorised manual review/recovery process and enquiry deletion/retention procedure are still required; automatic 90-day deletion is deferred. |
+| Database and authentication | Versioned schema and role/RLS foundations exist; the owner reports a remote database update. Verify migration history and review RLS/grants, including profile role-update permissions, before authenticated real-data access. Supabase Auth sign-in, role assignment and authorised administration remain to be implemented and validated. |
+| Content dashboard | `/admin/content` is a placeholder: news, gallery, enquiry, event and sponsor management actions are not enabled. Implement server-side role and team checks and audit for management operations. |
+| News management | Scheduling validation exists as a foundation, but draft, edit, category, cover-image, publish/unpublish, archive and Europe/London scheduling workflows are not operational. |
+| Media and gallery management | File-validation helpers exist, but R2 upload/storage, image optimisation, albums, batch limits, consent, review, approval, rejection, publication and deletion workflows are not operational. Validate private storage and approved reviewer permissions before use. |
+| Privacy and safeguarding | Privacy and safeguarding pages are drafts; photo consent/removal needs an approved, usable process. Club review, retention approval and safeguarding approval remain outstanding. |
+
+The previous enquiry implementation work reported lint, typecheck and build passing and 67 automated tests passing; those checks were not rerun for this documentation-only update. Live SMTP, Turnstile and remote database behaviour were not independently tested by the assistant.
+
+Before moving to Phase 2, complete the outstanding workflows above and review each against the Phase 1B acceptance criteria. Also verify the actual proxy and edge protections, arrange secure review of failed/suppressed notifications, validate auth/storage/email/database configuration, and obtain privacy, safeguarding and public deployment approvals. See the web application's anti-spam rollout checklist for detailed security checks.
+
+### Teams and competition progress — 2026-12-22
+
+- The web application's current feature branch adds responsive, keyboard-operable Saturday League (3), T20 (1) and Indoor (1) tabs to Teams and corresponding filters to Fixtures & Results. Saturday is the default and the existing 2027 WCCL details are preserved.
+- The T20 tab describes the LMS Swindon Sunday League and links to the supplied team profile and league page. The Indoor tab shows the supplied SICA competition, captain, winter season, competition venue and official links. Confirmed details and URLs are recorded in [functional requirements](02-functional-requirements.md#competition-formats).
+- Content is currently version-controlled in the web application, with competition entries separate from the Saturday team details. No player records, rosters, fixtures, results or inferred shared squads were created; external links are not an integrated fixture feed.
+- The web-app migration `202612220001_competitions.sql` proposes a separate public-read LMS league identity and was tested in an isolated local database. It has **not** been applied to the user's databases by the assistant. The website does not read the proposed table; database-backed participation/player relationships and synchronisation remain future work. Review migration history, RLS and access controls before any explicitly approved application.
+- Latest team-feature validation reported lint, typecheck and build passing, 69 automated tests passing, and a 320px mobile browser check. An earlier local `npm run start` check returned missing static assets; verify and resolve that startup path before relying on it. No deployment was performed by the assistant.
+
+Review before release:
+
+- [ ] Check the three tabs, counts, keyboard navigation and team details on mobile and desktop.
+- [ ] Verify the supplied external links and the venue wording; do not represent external pages as an integrated fixture feed.
+- [ ] Review and approve any future migration separately; preserve team relationships, player identities and RLS.
+- [ ] Recheck the local production startup/static asset issue and verify the actual deployment environment.
 
 ### Phase 1B exit gate
 
 Do not start Phase 2 until database/auth/storage/email configuration is validated, privacy/safeguarding review is complete, and the club approves a public deployment.
 
-### Phase 1B confirmed activation inputs
+### Phase 1B activation inputs (historical; revalidate)
 
 Confirmed:
 
@@ -122,7 +160,7 @@ Confirmed:
 - R2 account and bucket names.
 - Development-only privacy/safeguarding approval.
 
-Remaining activation requirements:
+Activation requirements recorded at the earlier baseline (some may have since been configured; verify rather than assuming):
 
 - Configure and rotate Supabase publishable/secret values securely.
 - Apply the reviewed Phase 1B migration to Supabase explicitly.
@@ -141,8 +179,8 @@ Remaining activation requirements:
 |---|---|---|---|
 | PUB-01 | Homepage: club intro, join CTA, upcoming matches, latest news | 1 | Mobile-first, meaningful empty state, accurate copy |
 | PUB-02 | About, club history, committee, contact details | 1 | Approved content, no invented names |
-| PUB-03 | Three team pages and WCCL division context | 1 | Correct team mapping, editable data |
-| PUB-04 | Fixtures, results, official scorecard links | 1 | Links work; official data labelled and attributed |
+| PUB-03 | Three WCCL team pages and Saturday, T20 and Indoor competition tabs | 1 | Correct entries, accessible filters, approved details and editable data |
+| PUB-04 | Fixtures, results, official scorecard links | 1 | Competition filtering, working official links; official data labelled and attributed |
 | PUB-05 | Join Us enquiry form | 1 | Validation, spam controls, safe handling/retention |
 | PUB-06 | Contact page/form | 1 | Validation, no email credentials in client |
 | PUB-07 | News/announcements | 1 | Approved publishing workflow; public visibility rules |
@@ -258,11 +296,13 @@ Remaining activation requirements:
 - Swindon Hunters 2 — WCCL Division 8 — captain Anirudh — Grittleton Cricket Ground.
 - Swindon Hunters 3 — WCCL Division 10 — captain Sujay — Croft Cricket Ground, Swindon.
 
-Verify Grittleton Cricket Ground and published location links before launch. Captain surnames, contact details and training schedules remain unconfirmed.
+Additional confirmed entries are LMS Swindon Sunday League and Swindon Indoor Cricket League, one Swindon Hunters entry each; see [competition formats](02-functional-requirements.md#competition-formats). Do not assume their squads are the Saturday first team.
+
+Verify Grittleton Cricket Ground and published location links before launch. Saturday captain surnames, contact details and training schedules remain unconfirmed.
 
 **Public scope:** `/`, `/about`, `/teams`, `/teams/[slug]`, `/fixtures`, `/results`, `/news`, `/news/[slug]`, `/gallery`, `/events`, `/join`, `/contact`, `/sponsors`, `/become-a-sponsor`, `/privacy`, `/safeguarding`.
 
-**Content scope:** approved club history, inclusive player-recruitment copy, sponsorship opportunity copy, three team cards/pages, public social links, draft privacy/safeguarding pages and clearly labelled synthetic content until real information is supplied.
+**Content scope:** approved club history, inclusive player-recruitment copy, sponsorship opportunity copy, three WCCL team pages and Saturday/T20/Indoor competition entries, public social links, draft privacy/safeguarding pages and clearly labelled synthetic content until real information is supplied.
 
 **Forms:** Contact, Join the Club and Sponsorship Enquiry. Add validation, spam/rate controls, confirmation state, restricted administrative review/status and deletion/retention support. The notification recipient remains environment-configured and unconfirmed. Propose 90-day retention for unresolved general enquiries, subject to approved separate retention rules.
 

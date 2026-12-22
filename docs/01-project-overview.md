@@ -3,7 +3,7 @@
 **Domain:** swindonhunters.co.uk  
 **Owner / solo developer:** Deepak Jha  
 **Club:** Swindon Hunters Cricket Club, Swindon, Wiltshire, UK  
-**Current scale:** Three WCCL league teams for the 2027 season; approximately 40+ members.
+**Current scale:** Three WCCL Saturday league teams for the 2027 season, one LMS T20 entry and one indoor cricket entry; approximately 40+ members.
 
 ## Confirmed 2027 teams
 
@@ -13,7 +13,14 @@
 | Swindon Hunters 2 | 8 | Anirudh | Grittleton Cricket Ground |
 | Swindon Hunters 3 | 10 | Sujay | Croft Cricket Ground, Swindon |
 
-Captain surnames and training schedules are outstanding. Grittleton Cricket Ground's exact official spelling/location and a verifiable location link must be confirmed before publishing.
+Saturday league captain surnames and training schedules are outstanding. Grittleton Cricket Ground's exact official spelling/location and a verifiable location link must be confirmed before publishing.
+
+## Additional competition entries
+
+- **T20:** One Swindon Hunters entry in the Last Man Stands (LMS) Swindon Sunday League, an 8-a-side amateur social cricket format.
+- **Indoor:** One Swindon Hunters entry in the Swindon Indoor Cricket League, organised by Swindon Indoor Cricket Association (SICA). Captain: Srinivas Panguluri; season: winter. Croft Sports Centre, Swindon is one of the competition venues.
+
+These are competition entries, not evidence that the same squad plays in each format. See [functional requirements](02-functional-requirements.md#competition-formats) for the supplied official links.
 
 ## Confirmed history
 
