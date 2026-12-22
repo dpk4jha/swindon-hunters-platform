@@ -256,6 +256,9 @@ based on technical validation and project requirements.
 | P1-018 | Accessibility | WCAG 2.2 AA target | Confirmed | Automated and manual validation |
 | P1-019 | Object storage | External storage required; Cloudflare R2 remains provisional | Open | Approve provider after cost/security validation |
 | P1-020 | Public implementation boundary | Public website only; no member, payment or multi-club implementation in this task | Confirmed | Defer to later phases |
+| P1-021 | Competition formats | Three Saturday league entries, one LMS T20 entry and one indoor entry | Confirmed | Keep accessible filters and the supplied competition details; see [requirements](02-functional-requirements.md#competition-formats) |
+| P1-022 | Indoor cricket | SICA Swindon Indoor Cricket League; captain Srinivas Panguluri; winter season | Confirmed | Verify supplied links and venue wording before release |
+| P1-023 | Competition data model | Separate competition identities from participation; do not duplicate player identities or infer shared squads | Confirmed requirement | Review proposed migration and future relationships/RLS before approval |
 
 ## 16. Outstanding Phase 1 Information
 

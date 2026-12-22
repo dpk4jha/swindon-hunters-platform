@@ -1,7 +1,8 @@
 # Phase 1 implementation backlog
 
 **Baseline:** 2026-12-19  
-**Status:** Approved public requirements; implementation not yet started  
+**Status:** Historical initial backlog; see the [roadmap](06-development-roadmap.md#phase-1b-progress-and-review-checklist--2026-12-21) for current implementation progress.
+
 **Scope boundary:** Public website and authenticated public-content management only. No member PWA, finance, Stripe, payments or multi-club functionality.
 
 ## Confirmed requirements
@@ -9,10 +10,11 @@
 - Final approved logo JPEG: `C:\scripts\hunter\images\shcc-logo.jpg`.
 - Blue-dominant/red-accent visual direction.
 - Manrope headings and Inter body/UI through `next/font/google`.
-- Three 2027 teams and captains:
+- Three 2027 WCCL Saturday teams and captains:
   - Swindon Hunters — Division 4 — Chandan — Grittleton Cricket Ground.
   - Swindon Hunters 2 — Division 8 — Anirudh — Grittleton Cricket Ground.
   - Swindon Hunters 3 — Division 10 — Sujay — Croft Cricket Ground, Swindon.
+- One LMS Swindon Sunday League T20 entry and one Swindon Indoor Cricket League entry; see [competition formats](02-functional-requirements.md#competition-formats) for approved details and links.
 - Approved club history for 2025–2027.
 - Inclusive player-recruitment copy and a junior parent/guardian enquiry route.
 - Sponsor presentation and enquiry functionality, without fixed prices or guaranteed benefits.
@@ -53,7 +55,7 @@
 ## Remaining club information
 
 - Exact Grittleton Cricket Ground spelling and location link.
-- Captain surnames and training schedules, where publication is approved.
+- Saturday league captain surnames and training schedules, where publication is approved.
 - Team and cricket action photographs with publication consent.
 - Real sponsor names, logos, descriptions, categories and URLs.
 - Real news/fixture/event material or approval to retain synthetic samples only in development.
@@ -66,6 +68,7 @@ Use a modular monolith with version-controlled public seed content and later dat
 ### Proposed entities
 
 - `Team`: slug, name, division, captain display name, home ground, season, published image, publish state.
+- `Competition` and `Participation`: separate competition identity from club/team entry; support multiple entries and reuse player identities without assuming shared squads. Database-backed participation remains future work.
 - `Fixture`: season, team, opponent, date/time, venue, competition, status, result, scorecard URL, source, source ID.
 - `NewsPost`: slug, title, summary, body, category, cover image, author, draft/published/archive state, publication schedule.
 - `GalleryAlbum`: title, category, description, cover image, visibility, team/event/match associations.
