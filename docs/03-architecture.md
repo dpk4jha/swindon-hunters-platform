@@ -2,9 +2,8 @@
 
 **Project:** Swindon Hunters Cricket Club
 **Website:** swindonhunters.co.uk
-**Last Updated:** 2026-12-18
-**Status:** Architecture baseline - hosting strategy accepted,
-remaining technology decisions subject to validation
+**Last Updated:** 2026-12-29
+**Status:** Hostinger-first architecture accepted; implementation and deployment status are tracked separately below.
 
 ## 1. Architecture Overview
 
@@ -36,8 +35,7 @@ GitHub Copilot for implementation.
 **Decision Reference:**
 docs/decisions/ADR-001-hosting-strategy.md
 
-**Decision Status:** Accepted, conditional on Hostinger
-compatibility validation.
+**Decision Status:** Accepted; the Phase 0 Hostinger compatibility proof of concept was validated. Feature-specific operational and security checks remain.
 
 ### Initial Hosting
 
@@ -87,15 +85,15 @@ The application must:
 | Frontend | Next.js + React | Preferred |
 | Language | TypeScript | Preferred |
 | Styling | Tailwind CSS | Preferred |
-| Web application | Responsive PWA | Preferred |
+| Web application | Responsive website; PWA | Website implemented; PWA future |
 | Backend | Next.js API layer | Preferred |
 | Database | PostgreSQL | Preferred |
-| Database provider | Supabase Free | Provisional |
-| Authentication | Supabase Auth | Provisional |
-| Object storage | Cloudflare R2 | Provisional |
+| Database provider | Supabase PostgreSQL | Approved for Phase 1B; operations and backup validation remain |
+| Authentication | Supabase Auth | Approved for initial admin/captain authentication; implemented |
+| Object storage | Cloudflare R2 Standard | Approved for media; integration and activation pending |
 | Containerisation | Docker | Accepted principle |
 | CI/CD | GitHub Actions | Accepted principle |
-| Initial hosting | Hostinger | Accepted, conditional |
+| Initial hosting | Hostinger | Accepted; Phase 0 validated |
 | Future hosting | GCP Cloud Run | Accepted target |
 | Native mobile | Expo / React Native | Future |
 
@@ -172,9 +170,7 @@ API hosting implementation changes.
 
 PostgreSQL.
 
-Supabase Free PostgreSQL is the preferred initial provider.
-
-The final provider decision remains subject to validation.
+Supabase PostgreSQL is approved for Phase 1B. Provider limits, backup/restore and the separation of deployment environments still need operational validation.
 
 ### Database Requirements
 
@@ -210,9 +206,7 @@ necessary security controls have been tested.
 
 ## 7. Authentication and Authorisation
 
-Supabase Auth is the preferred authentication provider.
-
-Final authentication and session architecture remain open.
+Supabase Auth is approved for the initial administrator/captain flow. The application implements email-link sign-in, secure HTTP-only cookies, session refresh, server-side permission checks and role-grant loading on each request. Public registration and member self-service are not part of this implementation. Hosted configuration and proxy behaviour must be verified before relying on them for a release.
 
 Requirements:
 
@@ -229,10 +223,7 @@ application hosting provider.
 
 ## 8. Object Storage
 
-Cloudflare R2 is the preferred candidate for
-persistent object storage.
-
-The final storage provider remains open.
+Cloudflare R2 Standard is approved for future media storage, but the application does not yet implement the complete private upload and publication workflow.
 
 Requirements:
 
@@ -382,25 +373,7 @@ operational simplicity and cost.
 
 ## 15. Hosting Compatibility Validation
 
-Before full MVP development, complete a Hostinger
-deployment proof of concept.
-
-Validation checklist:
-
-- [ ] Node.js runtime compatibility
-- [ ] Next.js production deployment
-- [ ] Server-side rendering
-- [ ] API route execution
-- [ ] Environment variable support
-- [ ] External PostgreSQL connectivity
-- [ ] Authentication callbacks
-- [ ] HTTPS support
-- [ ] Stripe webhook compatibility
-- [ ] Logging and error visibility
-- [ ] Deployment automation
-- [ ] Resource and performance limits
-- [ ] Reproducible Docker build
-- [ ] Cloud Run container compatibility
+The Phase 0 Hostinger compatibility proof of concept was completed; see [ADR-001](decisions/ADR-001-hosting-strategy.md). That validation does not establish production readiness for every later feature. Revalidate hosted database connectivity, authentication callbacks, proxy origin checks, backups, deployment and rollback for each release. Stripe webhook and actual Cloud Run runtime validation remain future work.
 
 If Hostinger fails a critical compatibility or
 security requirement, the hosting decision must
@@ -440,24 +413,24 @@ Phase 1 adds public presentation and content-management requirements while prese
 ### Data and services
 
 - Version-controlled public seed models may support initial launch content.
-- The current Teams and Fixtures & Results tabs use static competition-format records and separate participation entries in the web application. Saturday team details remain unchanged; the T20 and indoor entries do not imply shared squads or create player records.
-- A proposed, unapplied web-app migration, `202612220001_competitions.sql`, adds a separate public-read LMS league identity. The website does not yet read that table and no team-to-competition or player-to-participation relationship is implemented. Review migration history, RLS/grants and data consistency before approving any application; do not assume the migration is deployed.
+- The Teams and Fixtures & Results selectors use version-controlled competition-format records. Published Saturday fixtures are read from the database, not the source website; T20 and indoor entries do not imply shared squads or create player identities.
+- Web-app migration `202612220001_competitions.sql` defines a separate public-read LMS league identity. The website does not read that table and no player-to-participation relationship is implemented. Hosted migration status has not been independently checked.
 - Future database-backed participation must preserve existing team-slug assignments and content permissions, represent competition and participation separately, reuse player identities, and include appropriate club-scoped authorisation and isolation tests. No database changes are authorised by this documentation update.
 - Database-backed news, galleries, events, teams and sponsors are proposed behind application services rather than route-handler business logic.
 - External persistent object storage is mandatory for uploaded media.
-- Cloudflare R2 remains provisional and must not be assumed.
+- Cloudflare R2 Standard is approved for media, but upload and publication remain unimplemented and must not be assumed active.
 - No public route may expose private member or financial records.
 
 ### Integrations
 
 - Play-Cricket/WCCL access must be verified and encapsulated behind a server-side adapter.
-- Manual fixture entry is the required fallback.
+- Manual fixture entry remains a required, unimplemented fallback.
 - Form notification delivery must use environment configuration and must not embed recipient credentials or addresses in browser code.
 - Social embeds/APIs should be used only when officially supported; do not add scraping.
 
 ### Public management security
 
-- Supabase/Auth provider decisions remain provisional.
+- Supabase Auth is approved for initial administrative authentication; activation and operational checks remain separate.
 - Administrator and captain permissions must be checked on the server.
 - Captain permissions must be scoped to assigned teams and approved content types.
 - Uploads require authentication, MIME/size validation, image validation and external storage.
@@ -467,13 +440,11 @@ Phase 1 adds public presentation and content-management requirements while prese
 
 The following remain unresolved:
 
-- Database provider final confirmation
 - Database ORM: Prisma vs Drizzle
-- Authentication session design
-- Object storage provider
-- Email provider
+- Future member/mobile authentication and ownership design
+- Media upload/storage activation and delivery design
 - Push notification provider
-- Deployment environment separation
+- Deployment environment separation: sandbox and production currently share a hosted database
 - Backup and restore implementation
 - Application monitoring provider
 - Native mobile application timeline
@@ -481,7 +452,7 @@ The following remain unresolved:
 Hostinger versus Cloud Run is no longer an
 open initial-hosting decision.
 
-Hostinger compatibility validation remains outstanding.
+Phase 0 Hostinger compatibility was validated; feature-specific checks and actual Cloud Run runtime validation remain.
 
 ## 19. Architecture Governance
 
@@ -501,7 +472,7 @@ GitHub Copilot must:
 Architectural changes that conflict with accepted
 ADRs require an explicit decision review.
 
-## 16. Phase 1B Approved Platform Services
+## 20. Phase 1B Approved Platform Services
 
 Phase 1B adds database-backed public enquiries and authorised content operations to the modular monolith.
 
@@ -509,7 +480,7 @@ Phase 1B adds database-backed public enquiries and authorised content operations
 
 - Use Supabase PostgreSQL for enquiry persistence and future CMS records.
 - Store club-owned records with club/role/team scope where applicable.
-- Use versioned migrations and an approved ORM.
+- Use versioned migrations. The current application uses server-side REST/RPC calls; an ORM is not selected.
 - Preserve server-side authorisation in application services even where RLS is enabled.
 
 ### Supabase Auth
@@ -521,7 +492,7 @@ Phase 1B adds database-backed public enquiries and authorised content operations
 
 ### Hostinger SMTP and portability
 
-- Initial email provider: Hostinger SMTP through `smtp.hostinger.com`, port 465 SSL/TLS or port 587 STARTTLS.
+- Initial email provider: Hostinger SMTP through `smtp.hostinger.com`, port 465 implicit TLS. The current adapter does not support STARTTLS.
 - Mailbox: `club-contact@swindonhunters.co.uk`.
 - Implement a provider-independent `EmailProvider` interface and a Hostinger SMTP adapter.
 - Resend is an approved alternative for a future adapter, not a second active provider.
@@ -545,12 +516,12 @@ Phase 1B adds database-backed public enquiries and authorised content operations
 
 - API validates input, applies rate limits and idempotency checks.
 - The service persists the submission and then invokes the email provider.
-- Delivery status, retry state and timestamps are stored.
+- Delivery status and timestamps are stored; failed and suppressed notifications require authorised manual recovery, not automatic retry.
 - Failure preserves the enquiry rather than returning it to a retry loop that duplicates data.
 
 This architecture introduces no provider-specific business logic and does not conflict with ADR-001.
 
-## 17. Phase 1B Activation Configuration
+## 21. Phase 1B Activation Configuration
 
 Supabase project:
 
@@ -579,3 +550,36 @@ Hostinger SMTP remains server-only and provider-independent. Required secrets ar
 ### R2 activation
 
 Cloudflare R2 account `ae776eff5a75f3f86f039995c730257a` and bucket `swindon-hunters-r2` are approved candidates. Rotated `R2_ACCESS_KEY_ID` and `R2_SECRET_ACCESS_KEY` values must be supplied only through secure environment configuration.
+
+## 22. Implemented workflows and review-only player foundation
+
+The web application is a Next.js modular monolith with server actions and route handlers, reusable domain modules and Supabase REST/RPC adapters. Supabase service credentials remain server-only; service-role calls bypass RLS, so actions check permissions and sensitive database functions recheck the actor. Database RLS remains a separate defence. See the [security requirements](05-security-requirements.md) and web application's README for operational details.
+
+```text
+Browser ── HTTPS ──> Hostinger / Next.js modular monolith
+                       ├─ enquiry API ──> Supabase PostgreSQL ──> server SMTP notification
+                       ├─ auth/admin ───> Supabase Auth + permission checks + audit
+                       ├─ fixture sync ─> fixed WCCL sources ─> staged review ─> published view
+                       └─ player admin ─> player/season records + offline-consent metadata
+Public fixture page ────────────────────────────────────────> published database view only
+```
+
+WCCL is contacted only by an explicitly enabled, authorised sync. The diagram does not imply public access to admin/player tables or that media, results, stats, payments or a PWA are implemented. Cloud Run is a future hosting target for the portable application, not an active dependency.
+
+### Enquiries
+
+Contact, Join and Sponsorship forms submit to the server for validation, Turnstile verification and database-backed admission controls. An accepted enquiry is stored before SMTP notification; failures and suppression remain recorded for authorised manual recovery. There is no automatic notification retry or completed enquiry-review UI. Proxy IP headers are not trusted for per-IP limiting.
+
+### Fixture review and publication
+
+Only an enabled, authorised server-side sync fetches the three configured WCCL fixture pages; it stages validated differences. Reviewers resolve ambiguous repeated pairings and approve/reject changes; publication is transactional. The public page reads the published database view and never requests WCCL. Team IDs and ground confirmation are maintained separately, CSV is an export only, and results/scorecards and manual import are not implemented. See the [decision register](08-decision-register.md#22-fixture-and-player-foundation-decisions--2026-12-29) for source permission, rate limits and the unresolved count-safeguard discrepancy.
+
+### Seasons, players and consent
+
+The review-only `202612290003_player_foundation.sql` reuses `clubs` and maps new `club_team` identities to existing teams. It adds club-scoped seasons, divisions, team-seasons, players, append-only offline public-stat consent and separate team-season assignments. WCCL team IDs are season-specific external identifiers, never permanent player/team identity. The seed includes 2025–2027; the 2027 season ID and results links remain unverified. Consent status is the latest **recorded** event, not the greatest date given; backdated form entry needs special care.
+
+Permanent captain grants remain unchanged; season grants require an explicit matching season. The player administration screen is implemented locally but depends on this unapplied migration. No registration, statistics import, availability or member dashboard is included. Recording offline consent metadata neither stores a form nor publishes statistics.
+
+### Deployment boundary
+
+Sandbox and production share a hosted database. Do not equate local migrations/tests with hosted state or assume migration history. Review target, backups, RLS, grants and pending migrations and obtain explicit approval before application or deployment. The new player grant lookup requires its migration before deploying dependent code; otherwise authenticated pages can fail.

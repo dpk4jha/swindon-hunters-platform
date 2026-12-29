@@ -75,6 +75,10 @@ Final hex values must be contrast-tested against both text and surface combinati
 
 Home, Teams, Fixtures & Results, News, Gallery, Events, Join Us, Sponsors, Become a Sponsor, About, Contact, Privacy, Safeguarding.
 
+## Fixture presentation
+
+Keep accessible competition and Saturday-team selectors. Fixture cards identify home and away with both a symbol and text, display `Venue TBC` when a ground is unconfirmed, and do not repeat source attribution on every card. Put WCCL attribution and official division links below the fixture list. Preserve clear empty and unavailable states.
+
 ## Member and role dashboards
 
 Member: Dashboard, Matches, Availability, Fees, Announcements, Profile.  

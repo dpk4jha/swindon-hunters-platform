@@ -16,14 +16,14 @@ Build a mobile-first, accessible public website and authenticated Progressive We
 
 | Area | Baseline | Status / constraint |
 |---|---|---|
-| Initial hosting | Hostinger Business Web Hosting (paid through Jan 2028) | Accepted **subject to runtime/security PoC** |
+| Initial hosting | Hostinger Business Web Hosting (paid through Jan 2028) | Accepted; Phase 0 PoC validated, later feature checks remain |
 | Migration target | Google Cloud Run | Accepted future target, no fixed migration date |
 | Architecture | Modular monolith, stateless HTTP application | Accepted principle |
 | App stack | Next.js + React + TypeScript + Tailwind; PWA | Preferred; validate versions/Hostinger support |
 | API | Next.js route handlers plus reusable application/domain services | Preferred; avoid route-handler business logic |
-| Database | PostgreSQL; Supabase Free candidate | Preferred/provisional, production backup and pause risks must be addressed |
-| Auth | Supabase Auth candidate | Provisional; confirm session and email delivery design |
-| Storage | External object storage, Cloudflare R2 candidate | External storage required; provider open |
+| Database | Supabase PostgreSQL | Approved for Phase 1B; backup, restore and shared-database risks remain |
+| Auth | Supabase Auth | Approved and implemented for initial administration; validate hosted settings |
+| Storage | External object storage, Cloudflare R2 Standard | Approved for media; integration and activation pending |
 | Online payments | Stripe hosted Checkout, verified signed webhooks | Required workflow; account/provider details to validate |
 | Bank transfers | Member claim, treasurer verification, immutable/auditable receipt | Required control |
 | CI/CD | GitHub Actions, tests, reproducible Docker build | Accepted principle |
@@ -107,7 +107,9 @@ No credential is committed or exposed to browser code. No paid resource is activ
 
 At this baseline, live Supabase, Supabase Auth, Hostinger SMTP credentials and Cloudflare R2 configuration were pending. See the later progress update below for the current reported enquiry status.
 
-### Phase 1B progress and review checklist — 2026-12-21
+### Phase 1B progress and review checklist — 2026-12-21 (historical)
+
+This is the historical 21 December snapshot. Later auth, fixture and player-foundation work supersedes its statements that those capabilities are absent; see [current status](#phase-1b-current-status--2026-12-29).
 
 **Overall: in progress; Phase 1B is not complete.** The owner reports that the enquiry form now works, following a reported remote database update and Turnstile configuration. This is a user report, not independent confirmation of every form, delivery outcome or deployment setting. No deployment, database update or live-service test was performed as part of this documentation update.
 
@@ -144,6 +146,33 @@ Review before release:
 - [ ] Verify the supplied external links and the venue wording; do not represent external pages as an integrated fixture feed.
 - [ ] Review and approve any future migration separately; preserve team relationships, player identities and RLS.
 - [ ] Recheck the local production startup/static asset issue and verify the actual deployment environment.
+
+### Phase 1B current status — 2026-12-29
+
+**Overall: in progress, not production-complete.** Implementation status below describes the checked-in/current local web-app code; hosted migration, configuration and deployment state have not been independently verified. Earlier reported owner observations of working enquiries and administrator login are not a complete current production validation.
+
+| Area | Status and remaining work |
+|---|---|
+| Public pages and competitions | Responsive Saturday, T20 and Indoor selectors exist. Saturday fixtures have three team choices, home/away indicators and per-division attribution below the list. Review current content, accessibility and source links. |
+| Enquiries | Server validation, Turnstile, persistence, duplicate/admission controls and SMTP delivery status are implemented. Failed/suppressed notifications have no automatic retry or completed review UI; approve and test manual recovery and retention. Per-IP limiting is not enabled. |
+| Authentication and roles | Supabase email-link sign-in, secure cookies, server permission checks, audit and role/team management are implemented. Review verified-email invitation setup, hosted RLS/grants, proxy origin checks and legacy roles. `profiles.role` is deprecated. |
+| Fixture sync | The WCCL adapter, admin sync/review/publish flow, audited five-minute super-admin override, confirmed-ground registry, CSV export and public published-fixture view are implemented. The sync flag defaults off. Validate written source permission and review all pending migrations before activation. |
+| Fixture limitations | The earlier ±20% prior-count abort is **not implemented**: current validation warns on counts other than 18. Manual CSV/fixture import, results and scorecards are not implemented. Resolve these release requirements before treating the workflow as complete. |
+| Player foundation | Player directory, offline consent metadata and team-season grants are implemented locally with `202612290003_player_foundation.sql` for review only. Do not deploy dependent code before a separately approved schema application; authenticated pages otherwise may fail. |
+| Content and media | News, gallery, event and sponsor management, R2 upload/publication and enquiry review remain unimplemented; permission names or dashboard entries alone do not mean those workflows exist. |
+| Later phases | Player registration, member dashboard, availability, scorecard import, statistics and finance are not part of this increment. |
+| Privacy and operations | Club privacy, safeguarding, retention, evidence handling, source permission, monitoring, backup/restore and rollback reviews remain release gates. Sandbox and production share a hosted database. |
+
+Latest player-foundation validation on 29 December: `npm run lint`, `npm run typecheck`, `npm test` (23 files, 116 tests), and `npm run build` passed. The build used an isolated copy with synthetic configuration and logged that fixtures were unavailable at the synthetic endpoint. The full migration chain and fixture/player SQL suites passed in a disposable local PostgreSQL database. These results do not verify hosted Supabase or live WCCL.
+
+Current deployment review:
+
+- [ ] Inspect the correct linked Supabase target and pending migrations; sandbox and production share its data. Obtain explicit approval before applying any migration, deploying or enabling sync.
+- [ ] Review the fixture sync and override migrations, player-foundation migration, RLS/grants, audit and backup/restore plan. Inspect any unexpected legacy `admin` role before migrating its grants.
+- [ ] Confirm the 2027 WCCL season ID and verify results links; retain fixture-page provenance for division IDs 336, 344 and 340.
+- [ ] Decide the count-safeguard discrepancy and implement the authorised manual fallback.
+- [ ] Add season scope to fixture/future stats checks before using season-specific captain grants, and provide an assignment-management workflow if required.
+- [ ] Obtain privacy, safeguarding, offline evidence/retention and written WCCL permission approvals before real-data activation.
 
 ### Phase 1B exit gate
 
@@ -255,14 +284,14 @@ Activation requirements recorded at the earlier baseline (some may have since be
 | 0 | Node.js/npm, Git, Docker Desktop locally | `node --version`, `npm --version`, `git --version`, `docker version`; pin supported runtime |
 | 0 | Hostinger web app and Git connection | Preview deployment, build/start commands, environment secrets, logs and restart behavior |
 | 0/1 | Domain, SSL/TLS and HTTPS | Validate `https://swindonhunters.co.uk`, certificate renewal, redirect, secure cookies; use preview before cutover |
-| 0/2 | Supabase account/project (provisional) | Choose suitable EU region, secure keys, test TLS connection from local and Hostinger, confirm pooler compatibility |
+| 0/2 | Supabase account/project | Approved for Phase 1B; validate region, secure keys, local/Hostinger connectivity and operational limits |
 | 0/2 | Database operations | Versioned migrations, RLS/server authorization, off-site backups, successful test restore; Free pausing risk |
 | 1 | Club-approved content and brand assets | Logo/colours, team names/divisions, grounds, contact, policies; no fabricated official data |
 | 1/2 | Email delivery provider and club mailbox | Auth confirmation/reset, SPF/DKIM/DMARC where relevant, deliverability and quotas |
 | 2 | Auth configuration | Allowed origins/redirect URLs, session strategy, RBAC matrix, rate limiting |
 | 3 | Stripe account in test mode | Account approval, test keys, Stripe CLI/local forwarding, public HTTPS webhook at launch, signing secret |
 | 3 | Club fee policy and treasurer | Rates, concessions, bank-transfer references, reconciliation and refund authority |
-| 4 | External object storage candidate | R2 or alternative, least-privilege keys, file size/type validation, private/public policy |
+| 4 | External object storage | R2 Standard approved for media; validate least-privilege keys, file size/type and private/public policy before activation |
 | 4 | Play-Cricket/WCCL official access | API/widget permission and terms; links-only fallback |
 | Later | GCP account and Cloud Run | Only when migration warranted; IAM, billing caps/alerts, container, DNS and rollback |
 
@@ -308,9 +337,9 @@ Verify Grittleton Cricket Ground and published location links before launch. Sat
 
 **Management scope:** secure draft/publish/archive news, image/uploaded galleries, events, team information and sponsor management. Administrators receive full authorised management. Captains receive assigned team news/gallery/match permissions. Treasurers receive no publishing rights unless separately assigned. Every mutation requires server-side permission and audit metadata.
 
-**Fixture scope:** investigate official Play-Cricket API/widgets and WCCL-approved access. No assumptions or scraping. Report source, authentication, terms, permissions and refresh behaviour before implementation. Use manual fallback and graceful external-service failure states.
+**Fixture scope:** the locally implemented WCCL fixture workflow uses controlled server-side reads and review before publication; written permission and rollout approval remain open. Investigate Play-Cricket access without assuming an API grant. Manual fallback and graceful external-service failure states remain requirements.
 
-**Media scope:** external object storage, secure authenticated uploads, type/size validation, image optimisation, album/caption/visibility controls, consent/safeguarding review and upload audit history. Cloudflare R2 remains provisional; do not commit before provider approval.
+**Media scope:** external object storage, secure authenticated uploads, type/size validation, image optimisation, album/caption/visibility controls, consent/safeguarding review and upload audit history. R2 Standard is approved for media; private integration and production activation remain pending.
 
 **Social scope:** publish and validate official Facebook, Instagram and X links. Use official embeds/APIs or manually managed links; do not scrape restricted social content.
 
@@ -445,11 +474,8 @@ Add tests for homepage and health endpoint. Run available lint/typecheck/tests/b
 **Before phase starts:** confirm prerequisites, owner approvals, current costs and any provisional provider decision. Create ADR for material new architecture choice; do not overwrite ADR-001. Record unresolved choices in `docs/08-decision-register.md`.
 
 **Current immediate actions:**
-- [ ] Fix VS Code GitHub Copilot `Language model unavailable`.
-- [ ] Confirm Hostinger web app, preview URL, SSL, Node/Next.js limits and GitHub deployment.
-- [ ] Run Phase 0 prompt on a feature branch.
-- [ ] Validate Supabase account/project and secure local/Hostinger connectivity before adopting it.
-- [ ] Record PoC results, costs, rollback and final provider decisions.
-- [ ] Approve Phase 1 content and real branding.
+- [ ] Review the [current Phase 1B status and deployment gates](#phase-1b-current-status--2026-12-29).
+- [ ] Approve real public content, privacy/safeguarding and operating procedures.
+- [ ] Confirm target environment, backup/restore, rollback, migration history and source permissions before a release.
 
 **Document maintenance:** Update this roadmap after each accepted milestone. Keep `docs/02-functional-requirements.md` authoritative for feature behaviour, `docs/07-design-system.md` for UX detail, `docs/05-security-requirements.md` for security controls and `docs/08-decision-register.md` for decision status. Correct any lingering singular club name/domain references to **Swindon Hunters** / **swindonhunters.co.uk**.

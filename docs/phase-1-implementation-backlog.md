@@ -1,7 +1,7 @@
 # Phase 1 implementation backlog
 
 **Baseline:** 2026-12-19  
-**Status:** Historical initial backlog; see the [roadmap](06-development-roadmap.md#phase-1b-progress-and-review-checklist--2026-12-21) for current implementation progress.
+**Status:** Historical initial backlog; see the [current roadmap status](06-development-roadmap.md#phase-1b-current-status--2026-12-29) for implementation progress and remaining release gates.
 
 **Scope boundary:** Public website and authenticated public-content management only. No member PWA, finance, Stripe, payments or multi-club functionality.
 

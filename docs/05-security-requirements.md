@@ -1,6 +1,6 @@
 # Security and privacy requirements
 - UK GDPR, data minimisation, transparent privacy notices, retention/deletion process and consent for public photos/player profiles; extra care for minors and safeguarding.
-- Supabase Auth and secure sessions; least-privilege role model for visitor/member/captain/editor/treasurer/admin.
+- Supabase Auth and secure sessions; canonical application roles are `super_admin`, `moderator`, `secretary`, `captain` and `member`. Visitor is unauthenticated; editor/treasurer capabilities require a separately authorised future design and are not implicit current roles.
 - Enforce club-scoped API authorisation and PostgreSQL RLS; automated negative cross-tenant tests.
 - No credentials or real member/payment data in source, prompts or synthetic fixtures; secrets in managed configuration.
 - Stripe webhook signature verification, idempotency, audit logging and treasurer-only bank transfer approvals.
@@ -52,12 +52,12 @@
 
 ### Enquiry security
 
-- Submit forms exclusively through authenticated TLS API routes, never mailto links.
+- Submit forms through TLS-protected API routes, never mailto links; public visitors do not need an account to submit an enquiry.
 - Validate full name, email, optional international mobile number, form data, message and privacy acknowledgement on the server.
 - Enforce rate limits, spam/honeypot controls and duplicate protection.
 - Store only necessary personal data and do not expose API credentials or SMTP secrets.
 - Use `CLUB_CONTACT_EMAIL` and SMTP secrets exclusively in server-side environment configuration.
-- Preserve persisted enquiries when email delivery fails and record controlled retry/delivery status.
+- Preserve persisted enquiries when email delivery fails and record delivery status. Automatic retry is not implemented; establish authorised manual recovery.
 - Restrict enquiry review and deletion to authorised administrators.
 - Automatic 90-day deletion is not enabled until the UK GDPR retention policy is approved.
 
@@ -68,7 +68,37 @@
 - Do not invent captain email addresses. Invitations require approved captain addresses.
 - Server-side checks must cover all news, gallery, enquiry and role mutations.
 - Club Secretary, administrators and permitted captains are the approved gallery reviewers.
+- A news or gallery reviewer cannot approve their own content except where the super-administrator exception applies; those publication workflows remain unimplemented.
 - Captain permissions must be team-scoped and cannot override missing consent or safeguarding restrictions.
+- Authorise route and action operations through the server permission helper, not role-name comparisons. Database RLS and service-only mutation functions provide additional checks; UI visibility is not authorisation.
+- Existing permanent captain team grants remain valid. A separate team-season grant authorises only a matching team and explicit season; checks without a season ignore such grants. Fixture and future statistics checks must be updated before they rely on season grants.
+- `profiles.role` is deprecated and is not the authorisation source. The checked-in role model already uses `super_admin`; the review-only foundation migration stops if an unexpected legacy `admin` role is found. Review any hosted legacy grants and their history separately.
+
+Current foundation permission summary (permissions combine when a person holds multiple roles):
+
+| Action | Super administrator | Moderator | Secretary | Captain / member |
+|---|---|---|---|---|
+| View player directory and latest consent status | Yes | Yes | Yes | No |
+| Create/edit player; record offline consent | Yes | No | Yes | No |
+| Change junior flag; manage roles | Yes | No | No | No |
+| Sync and publish WCCL fixtures | Yes | No | Yes | No |
+| Bypass five-minute sync limit | Yes, audited | No | No | No |
+
+This table does not grant future content-management, financial or team-season administration capabilities. Refer to the permission map and server checks for the full current role matrix.
+
+### Player records and offline public-stat consent
+
+- Super administrators, moderators and secretaries may view the player directory; super administrators and secretaries may edit players or record offline consent; only super administrators may change the junior flag. Members and captains cannot open player administration without an additional permitted role.
+- Store consent metadata only: append a grant or withdrawal, who gave it, date, recorder and a short non-sensitive evidence reference. Preserve earlier records; the latest recorded event determines status, irrespective of date given. Verify the current offline decision before entering an older form, since backdated entries can otherwise supersede a withdrawal. Do not store scanned forms or identity documents. Direct consent-history/evidence access is limited to authorised consent recorders; the permission-checked directory exposes only latest status.
+- Online consent collection is not required. This does not waive applicable consent, safeguarding or authorised publication review. Future player dashboards must verify authentication and ownership; the current foundation publishes no player statistics.
+- Audit player, junior-flag, consent and role changes. Use synthetic players in tests, test cross-club isolation, and review privacy, retention, safeguarding and evidence handling before using real player data.
+
+### Fixture sync controls
+
+- Only `fixture:sync` and `fixture:publish` permission holders may run the respective operations; secret-key database calls must recheck the actor. Source reads are disabled by default and limited to the configured WCCL pages.
+- A five-minute club-wide interval applies except to the audited super-administrator override; concurrent sync remains blocked. Review and explicit publication precede public visibility. Ambiguous repeated pairings require human resolution.
+- The separate-publisher option defaults off; when enabled, the application permits the documented super-administrator exception. Verify the actual Hostinger proxy preserves Server Action origin checks before rollout.
+- Existing implementation warns when a division count differs from 18; the previously requested ±20% prior-baseline abort is not implemented and needs a release decision. A manual import fallback is also outstanding.
 
 ### Upload security
 

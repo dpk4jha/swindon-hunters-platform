@@ -7,6 +7,8 @@
 - **Status:** Accepted, validated on Hostinger compatibility proof of concept
 - **Owner:** Deepak Jha
 
+> Historical baseline: the original preference statements and unchecked Phase 0 items below record the decision at that time. P1B-001/002/003/008 in the [decision register](../08-decision-register.md) subsequently approved Supabase PostgreSQL, Supabase Auth, Hostinger SMTP and R2 Standard for their stated Phase 1B uses. Their implementation, hosted configuration and production approvals remain separate.
+
 ## 1. Context
 
 Swindon Hunters is building a web-first, mobile-friendly platform for three cricket teams and 40+ members, with possible future support for other clubs.

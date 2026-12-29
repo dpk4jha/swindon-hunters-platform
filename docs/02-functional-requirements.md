@@ -35,14 +35,12 @@ Display team name, confirmed 2027 division, captain, home ground and approved te
 
 ### Fixtures and results
 
-- Present the same competition-format filters, preserving honest empty states and official external links where supplied. External links do not constitute a connected fixture feed.
-- Investigate official Play-Cricket API/widget access and WCCL-approved data access.
-- Do not assume API access or scrape restricted websites.
-- Support fixtures by team/season and publication of opponents, dates, venues, results and official scorecard links.
-- Preferred: documented official synchronisation.
-- Required fallback: authorised manual fixture/result entry.
-- Handle external-data and integration failures without breaking public pages.
-- Report source, authentication, permissions and update behaviour before integration implementation.
+- Present Saturday League, T20 and Indoor filters. Saturday has three team choices; show home/away indicators, approved dates, opponents and venues. Attribute WCCL once below the fixture list, with division source links; do not repeat it on each card.
+- The implemented WCCL workflow uses an explicitly enabled, administrator-triggered read of three fixed 2027 fixture pages. It stages changes for review and publishes approved fixtures; the public page reads published database data, never WCCL directly. Show unavailable/empty states without inventing fixtures.
+- Super administrators and secretaries may sync and publish; moderators and captains do not acquire those permissions merely through their roles. Review new, changed and removed entries, resolve ambiguous repeated pairings, and require a reason for rejection. Exporting a review as CSV does not import it.
+- Manage verified team IDs and home grounds separately. Unconfirmed grounds show `Venue TBC`; changes require a reason and enter fixtures through a later sync and approval.
+- Results, scorecards, authorised manual fixture/result entry and CSV import remain requirements, not implemented functionality. Do not assume Play-Cricket API access or scrape restricted sources. Written confirmation of WCCL permission remains outstanding.
+- Source-count validation currently warns when a division does not have 18 fixtures; the earlier requested comparison against a prior accepted count within ±20% is not implemented. Resolve this discrepancy before relying on it as a release safeguard.
 
 ## Content management — Phase 1/2
 
@@ -135,7 +133,7 @@ Server-side requirements:
 - Send using a provider-independent email service.
 - Initialise Hostinger SMTP as `EMAIL_PROVIDER=hostinger`.
 - Preserve the enquiry and record delivery status if SMTP fails.
-- Retry controlledly without duplicate records or duplicate notifications.
+- Prevent duplicate records and duplicate notification reservations. Failed or suppressed notifications are retained for authorised manual recovery; automatic retry is not implemented.
 - Return loading, success and clear error states to the visitor.
 
 Tracked enquiry fields include submission ID, form type, name, email, optional mobile number, form-specific data, message, privacy acceptance, creation time, delivery status and update timestamp. Do not collect unnecessary personal data.
@@ -158,6 +156,13 @@ Process photographs to 1920px maximum longest side, convert to WebP at approxima
 
 Images remain private in `Uploaded` or `Pending Review` state and require approval by one authorised administrator, club secretary or relevant captain. Approval also requires valid consent. Rejection requires a reason and support for removal and unpublishing.
 
+### Player foundation and offline consent
+
+- The review-only foundation provides an authorised player directory with name, active/former status, junior flag and latest public-stat consent status. Super administrators, moderators and secretaries may view; super administrators and secretaries may edit; only super administrators may change the junior flag.
+- Consent is collected offline. Super administrators and secretaries may record a grant or withdrawal as a new, append-only metadata record, including who gave it, the date and a short evidence reference. The displayed latest status is based on recording order, not the date given; entering an older form later can supersede a newer withdrawal, so verify the current offline decision before recording. Do not upload signed forms, identity documents or sensitive details. Moderators may see the latest status, not evidence notes or history.
+- There is no online player-consent collection, player registration, self-service profile, statistics import or dashboard in this increment. A future authenticated dashboard must still verify login and player ownership. Public statistics require authorised approval and applicable recorded consent and safeguarding review; recording consent alone does not publish statistics.
+- This offline player-consent decision does not remove the privacy acknowledgement required on public enquiry forms or the separate safeguards for photographs.
+
 ### Content dashboard
 
-The `/admin/content` area manages news, galleries, enquiries, events and sponsors. It requires Supabase Auth and server-side role checks. Captain actions are team-scoped. Treasurer/member roles receive no implicit publishing rights.
+The `/admin/content` area requires Supabase Auth and server-side role checks. User/role management and fixture review are implemented; the player directory is implemented locally pending its migration. News, gallery, enquiry review, event and sponsor management remain future workflows, not working controls merely because sections are listed. Captain actions are team-scoped. Members receive no implicit administration rights.

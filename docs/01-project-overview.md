@@ -36,6 +36,12 @@ Create an engaging public club website, practical member-management PWA and late
 ## Constraints
 Lowest practical recurring cost; existing Hostinger Business hosting through Jan 2028; one developer using GitHub Copilot; strong security and reliable payment records; simple maintenance; cloud portability and future growth.
 
+## Current delivery status — 29 December 2026
+
+Phase 1B is in progress. The web application implements enquiry submission, email-link authentication and role management, plus review-gated WCCL fixture synchronisation. A player and offline-consent foundation is implemented locally for review, not yet approved for hosted application. See the [roadmap status](06-development-roadmap.md#phase-1b-current-status--2026-12-29) for evidence, unimplemented work and rollout gates.
+
+Sandbox and production share a hosted database; a database change affects both. Hosting remains Hostinger-first and Cloud Run-ready under [ADR-001](decisions/ADR-001-hosting-strategy.md). A working local feature does not imply it is deployed or approved for real data.
+
 ## Product audiences
 Visitors/prospective members, registered players, captains, treasurer, club editors, committee/admins, and eventual other clubs.
 

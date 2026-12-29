@@ -2,7 +2,7 @@
 
 **Project:** Swindon Hunters Cricket Club Digital Platform
 **Website:** swindonhunters.co.uk
-**Last Updated:** 2026-12-20
+**Last Updated:** 2026-12-29
 
 ## 1. Purpose
 
@@ -84,8 +84,8 @@ Hostinger is validated for the Phase 0 web application and will be used initiall
 | ID | Topic | Current Decision | Status | Next Action |
 |----|-------|------------------|--------|-------------|
 | DATA-001 | Database engine | PostgreSQL | Preferred | Validate provider and schema |
-| DATA-002 | Database provider | Supabase Free | Provisional | Validate limits, backups and costs |
-| DATA-003 | Authentication | Supabase Auth | Provisional | Validate security and sessions |
+| DATA-002 | Database provider | Supabase PostgreSQL | Approved for Phase 1B | Validate limits, backups and costs |
+| DATA-003 | Authentication | Supabase Auth | Approved for initial admin/captain flow | Validate hosted security and sessions |
 | DATA-004 | ORM | Prisma or Drizzle | Open | Compare implementation options |
 | DATA-005 | Database migrations | Version-controlled migrations | Accepted | Select tooling |
 | DATA-006 | Club data isolation | Club-scoped authorisation | Accepted | Design and test isolation |
@@ -97,10 +97,10 @@ Hostinger is validated for the Phase 0 web application and will be used initiall
 
 | ID | Topic | Current Decision | Status | Next Action |
 |----|-------|------------------|--------|-------------|
-| INT-001 | Object storage | Cloudflare R2 | Provisional | Validate limits and costs |
+| INT-001 | Object storage | Cloudflare R2 Standard for media | Approved; integration pending | Validate private access, limits and costs |
 | INT-002 | Storage architecture | External persistent storage | Accepted | Implement storage abstraction |
 | INT-003 | Cricket information | Official Play-Cricket data/widgets preferred | Preferred | Confirm available access |
-| INT-004 | Email provider | Not selected | Open | Evaluate low-cost providers |
+| INT-004 | Email provider | Hostinger SMTP initially; Resend alternative | Approved | Validate secure configuration and delivery |
 | INT-005 | Push notifications | Not selected | Future | Reassess with mobile roadmap |
 | INT-006 | Integration design | Server-side adapters where practical | Accepted | Define interfaces |
 
@@ -144,20 +144,17 @@ The following decisions require further evaluation.
 
 ### Before Full MVP Development
 
-1. Hostinger runtime and deployment compatibility.
-2. Database provider confirmation.
-3. Authentication architecture.
-4. Database ORM selection.
-5. Storage provider selection.
-6. Deployment environment strategy.
+1. Database ORM selection.
+2. Sandbox/production database separation and migration safety.
+3. Future member/mobile authentication and ownership.
+4. Private media storage implementation and activation.
 
 ### During MVP Development
 
-1. Email provider.
-2. Monitoring and alerting implementation.
-3. Backup and recovery implementation.
-4. Stripe integration and fee model.
-5. Play-Cricket integration availability.
+1. Monitoring and alerting implementation.
+2. Backup and recovery implementation.
+3. Stripe integration and fee model.
+4. Play-Cricket integration availability.
 
 ### Future
 
@@ -254,7 +251,7 @@ based on technical validation and project requirements.
 | P1-016 | General enquiry retention | Propose 90 days for unsuccessful/unresolved enquiries | Provisional club policy | Final club approval and separate legal/safeguarding/finance rules |
 | P1-017 | Privacy/safeguarding | Draft UK GDPR-aware policies and photo consent/removal pages | Required draft | Club and qualified review before launch |
 | P1-018 | Accessibility | WCAG 2.2 AA target | Confirmed | Automated and manual validation |
-| P1-019 | Object storage | External storage required; Cloudflare R2 remains provisional | Open | Approve provider after cost/security validation |
+| P1-019 | Object storage | External storage required; Cloudflare R2 Standard selected for media by P1B-008 | Superseded by P1B-008 | Validate cost, private access and activation |
 | P1-020 | Public implementation boundary | Public website only; no member, payment or multi-club implementation in this task | Confirmed | Defer to later phases |
 | P1-021 | Competition formats | Three Saturday league entries, one LMS T20 entry and one indoor entry | Confirmed | Keep accessible filters and the supplied competition details; see [requirements](02-functional-requirements.md#competition-formats) |
 | P1-022 | Indoor cricket | SICA Swindon Indoor Cricket League; captain Srinivas Panguluri; winter season | Confirmed | Verify supplied links and venue wording before release |
@@ -268,8 +265,8 @@ based on technical validation and project requirements.
 - Submission destination email and approved privacy/retention details.
 - Social profile link validation.
 - Real news content or approval to remain on synthetic placeholders until launch.
-- Play-Cricket/WCCL official access, credentials and update mechanism.
-- Storage/auth provider selection, when management features are implemented.
+- Play-Cricket access and written WCCL source permission.
+- Private storage implementation and activation checks.
 
 ## 17. Phase 1 Public Implementation Recommendation
 
@@ -312,12 +309,10 @@ Do not provision paid services or deploy publicly without explicit approval.
 
 ## 19. Phase 1B Environment Requirements
 
-Server-only configuration:
+Current application configuration (names only; verify the web application's `.env.example`):
 
-- `DATABASE_URL`
-- `SUPABASE_URL`
-- `SUPABASE_ANON_KEY`
-- `SUPABASE_SERVICE_ROLE_KEY`
+- Public/build-time: `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, `NEXT_PUBLIC_TURNSTILE_SITE_KEY`.
+- Server-only: `SUPABASE_URL` when used, `SUPABASE_SECRET_KEY`, `TURNSTILE_SECRET_KEY`, `TURNSTILE_ALLOWED_HOSTNAMES`, `ENQUIRY_FINGERPRINT_SECRET`, `WCCL_SYNC_ENABLED`, `WCCL_REQUIRE_SEPARATE_PUBLISHER`, and the following email and future media settings:
 - `EMAIL_PROVIDER=hostinger`
 - `SMTP_HOST=smtp.hostinger.com`
 - `SMTP_PORT=465`
@@ -334,7 +329,9 @@ Server-only configuration:
 
 No SMTP, Supabase service-role, R2 or database credentials may be exposed through `NEXT_PUBLIC_*` variables.
 
-## 20. Phase 1B Implementation Status
+## 20. Phase 1B Implementation Status — historical 2026-12-20
+
+This section records the earlier baseline, not the current state. See [current decisions](#22-fixture-and-player-foundation-decisions--2026-12-29) and the [roadmap status](06-development-roadmap.md#phase-1b-current-status--2026-12-29).
 
 - Server-side enquiry API: implemented in `src/app/api/enquiries/route.ts`.
 - Contact, Join and Sponsorship forms: replaced with secure API submission components.
@@ -365,7 +362,7 @@ No paid services were provisioned and no public deployment was performed.
 | ACT-003 | JWKS endpoint `/auth/v1/.well-known/jwks.json` | Confirmed | Use for external JWT verification if added |
 | ACT-004 | Publishable key | Awaiting secure configuration | Set `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` in `.env.local` |
 | ACT-005 | Secret key | Previously shared key must be rotated | Set rotated `SUPABASE_SECRET_KEY` only server-side |
-| ACT-006 | Migration application | Not approved | Review then run Supabase CLI migration explicitly |
+| ACT-006 | Migration application | Historical baseline; remote state not independently checked | Inspect the linked target and migration history; approval is required for each new application |
 | ACT-007 | Administrator | `j.deep04@gmail.com` | Create/invite only after Supabase Auth setup |
 | ACT-008 | Team 1 captain | Chandan, `captain.hunters@swindonhunters.co.uk` | Invite and verify team assignment |
 | ACT-009 | Team 2 captain | Anirudh, `captain.hunters2@swindonhunters.co.uk` | Invite and verify team assignment |
@@ -376,3 +373,37 @@ No paid services were provisioned and no public deployment was performed.
 | ACT-014 | Enquiry retention | Automatic deletion not approved | Add manual deletion and future configurable retention only |
 
 Never copy passwords, publishable/secret keys or R2 credentials into project documentation or source control.
+
+## 22. Fixture and player foundation decisions — 2026-12-29
+
+These decisions describe the current increment and do not claim a hosted deployment or migration. The WCCL source agreement in P1-010 is verbal; written confirmation and approved rollout remain outstanding.
+
+| ID | Topic | Decision / current state | Status and next action |
+|---|---|---|---|
+| P1B-021 | Fixture publication | Authorised sync stages a diff; explicit review and publication precede public visibility. The public website reads published database fixtures only. | Implemented locally; verify target migration and release approval |
+| P1B-022 | Source identity | Three fixed 2027 fixture-page IDs: division 4 `336`, division 8 `344`, division 10 `340`; club team IDs `2146`, `2147`, `2148` respectively. | Captured from 2027 fixture pages on 29 Dec 2026; results links unverified |
+| P1B-023 | Repeated fixtures | Use internal fixture identities and date-aware matching; resolve ambiguous reschedules manually. | Implemented in review workflow |
+| P1B-024 | Sync frequency | Five-minute limit, with automatic audited super-administrator override; concurrent sync remains blocked. | Implemented with separate review-only override migration; verify hosted migration status |
+| P1B-025 | Separate publisher | Optional separate-publisher check defaults off; when enabled, a super administrator is exempt. | Implemented; deployment configuration needs explicit approval |
+| P1B-026 | Fixture counts | An earlier request specified aborting changes outside ±20% of the previous accepted count. Current code instead warns when a division count differs from 18. | **Open discrepancy:** decide and implement the required release safeguard; do not describe ±20% as enforced |
+| P1B-027 | Grounds and registry | Maintain verified team IDs and home grounds separately; unconfirmed grounds display `Venue TBC`. Updates need a reason and enter fixtures through a later reviewed sync. | Implemented; verify individual opponent grounds before publication |
+| P1B-028 | Manual fallback | An authorised manual fixture/result fallback remains required. CSV export does not satisfy this requirement. | Not implemented; source approval and fallback remain release gates |
+| P1B-029 | Canonical roles | `super_admin`, `moderator`, `secretary`, `captain`, `member`; route checks use permissions. Existing checked-in roles already use `super_admin`. | Implemented locally; inspect unexpected hosted legacy `admin` grants before migration |
+| P1B-030 | Captain scope | Preserve permanent team grants; add separate team-season grants that work only with matching explicit season. Checks without season ignore season grants. | Foundation implemented locally; fixture/stats scope integration and assignment UI remain open |
+| P1B-031 | Player identity | A club-owned player and team identity persists independently of season-specific WCCL IDs; former players need no login. | Review-only migration; 2027 season ID unconfirmed |
+| P1B-032 | Consent | Consent is collected offline; authorised officials record append-only `public_stats` grant/withdrawal metadata. The latest recorded event determines status, not the latest date given. Do not store scanned evidence or collect consent online. | Foundation implemented locally; assess backdated-entry handling and require authorised approval and applicable consent/safeguarding review before public stats |
+| P1B-033 | Junior protection | Only super administrators may change a player's junior flag; player/consent changes are audited. | Implemented locally; privacy and safeguarding review before real data |
+| P1B-034 | Scope boundary | No player registration, member dashboard, availability, scorecard import or statistics publication in the foundation increment. | Future work requires a separate approved scope |
+
+Seeded seasons are 2025 (`20`), 2026 (`21`) and 2027 (WCCL season ID unknown). The review-only division/team-season seed is documented in the migration; 2027 division IDs above have fixture-page provenance, not verified results links. A WCCL team ID may change between seasons.
+
+| Season | Team | Division (WCCL division ID) | WCCL team ID |
+|---|---|---|---|
+| 2025 | Swindon Hunters | 5 (`315`) | `2146` |
+| 2026 | Swindon Hunters | 5 (`334`) | `2146` |
+| 2026 | Swindon Hunters 2 | 8 (`330`) | `2122` |
+| 2027 | Swindon Hunters | 4 (`336`) | `2146` |
+| 2027 | Swindon Hunters 2 | 8 (`344`) | `2147` |
+| 2027 | Swindon Hunters 3 | 10 (`340`) | `2148` |
+
+The hosted sandbox and production share a database. Inspect the target, pending migration history and backups before any approved operation; applying a migration can affect both sites. The player-foundation migration intentionally stops on an unexpected legacy `admin` role rather than renaming hosted grants automatically.
