@@ -245,7 +245,7 @@ based on technical validation and project requirements.
 | P1-007 | Club history | 2025 one team, 2026 two teams, 2027 three teams and first-team promotion | Confirmed | Use only supplied facts; no invented achievements |
 | P1-008 | Recruitment | Inclusive experienced, returning, new, senior and junior player messaging | Confirmed | Add parent/guardian route for junior enquiries |
 | P1-009 | Sponsorship | Sponsor profiles, website links, recognition and enquiry capability; no fixed prices or guaranteed reach | Confirmed | Supply real sponsor data later |
-| P1-010 | Fixture source | Investigate official Play-Cricket and WCCL access; use manual fallback | Required | Report API/widget permissions and update method before integration |
+| P1-010 | Fixture source | Admin-triggered reads of the three WCCL division pages, with WCCL credited; authorised manual fallback | Verbal agreement; written confirmation pending | No bulk republication or assumed API access; retain manual fallback and request written confirmation |
 | P1-011 | Gallery management | Authenticated administrator/captain upload and album management | Confirmed requirement | Provider/auth decision and consent workflow remain open |
 | P1-012 | News management | Draft, edit, schedule, publish, archive and cover-image workflow | Confirmed requirement | Auth/content workflow decision remains open |
 | P1-013 | Sponsor management | Add, edit, upload logo, link, categorise, remove and control visibility | Confirmed requirement | Implement after CMS foundation decision |
