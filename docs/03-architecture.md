@@ -204,6 +204,10 @@ Security must include:
 Do not enable multi-club functionality before the
 necessary security controls have been tested.
 
+The platform cannot safely host a second club yet. The accepted administrator
+roles, current gaps and delivery order are recorded in the
+[decision register](08-decision-register.md#23-administrator-role-model-and-multi-club-direction--2026-12-29).
+
 ## 7. Authentication and Authorisation
 
 Supabase Auth is approved for the initial administrator/captain flow. The application implements email-link sign-in, secure HTTP-only cookies, session refresh, server-side permission checks and role-grant loading on each request. Public registration and member self-service are not part of this implementation. Hosted configuration and proxy behaviour must be verified before relying on them for a release.

@@ -407,3 +407,54 @@ Seeded seasons are 2025 (`20`), 2026 (`21`) and 2027 (WCCL season ID unknown). T
 | 2027 | Swindon Hunters 3 | 10 (`340`) | `2148` |
 
 The hosted sandbox and production share a database. Inspect the target, pending migration history and backups before any approved operation; applying a migration can affect both sites. The player-foundation migration intentionally stops on an unexpected legacy `admin` role rather than renaming hosted grants automatically.
+
+## 23. Administrator role model and multi-club direction — 2026-12-29
+
+The owner accepted this direction. It supersedes P1B-029 where they differ, and any earlier proposal that made `super_admin` the global owner.
+
+### Roles today
+
+| Role | Purpose | Who should hold it now |
+|---|---|---|
+| `super_admin` | Full control of Swindon Hunters, including users and roles | Owner's main account |
+| `platform_admin` | Intended global owner; only partly working | Not needed until multi-club support works |
+| `secretary` | Enquiries, content approval, fixture sync and publication | Club secretary |
+| `moderator` | News, events, sponsors, gallery and fixtures | Content editor |
+| `captain` | Assigned teams only | Team captains |
+| `member` | No administration access | Ordinary players |
+
+`club_admin` does **not** exist in the application yet.
+
+### Target roles
+
+| ID | Decision | Status |
+|---|---|---|
+| ROLE-001 | `platform_admin` is the global owner role: any club, any data, including support for other clubs. | Accepted; partly implemented |
+| ROLE-002 | `club_admin` is each club's own administrator, with full control of that club only. It may grant and revoke `moderator`, `secretary`, `captain` and `member` there, but not `club_admin`, `super_admin` or `platform_admin`. | Accepted; not implemented |
+| ROLE-003 | Retire `super_admin`: move its club-level holders to `club_admin` and the owner to `platform_admin`. Until then, keep it and keep it active for the owner. | Accepted; not started |
+
+### Current limitations
+
+- The local application code gives `platform_admin` the same permissions as `super_admin`, for Swindon Hunters only. This is not a deployment claim.
+- Database functions and RLS in the active migrations require a club-specific grant, so they do not recognise a global `platform_admin` grant.
+- Swindon Hunters is hard-coded in the application, and database defaults and functions assume it. Some uniqueness rules span all clubs. A second club cannot be hosted safely yet.
+- The application currently lets `platform_admin` grant and revoke `super_admin`.
+- `supabase/review/202612290004_role_tenancy_part_a.sql` is an unapplied draft. Reconcile it with ROLE-001 to ROLE-003 before use.
+
+### Multi-club delivery order
+
+Proposed; each step needs approval, and no hosted change is authorised here.
+
+1. Add tests recording current Swindon Hunters behaviour.
+2. Give `platform_admin` global database access and add isolation tests with a synthetic second club.
+3. Resolve the selected club in the application and database functions.
+4. Remove default-club assumptions and make slugs unique per club.
+5. Add per-club public pages and branding, then onboard a second club.
+
+Complete steps 1–3 before building more member or player features. For ROLE-003, confirm the replacement administrator can sign in and act before revoking `super_admin`; revoke grants, never delete them.
+
+### Open items
+
+- Decide who may grant and revoke `platform_admin`. Recommendation: only an existing `platform_admin`.
+- Require multi-factor sign-in and cross-club audit records before `platform_admin` is used across clubs.
+- Approve the exact `club_admin` permission list.

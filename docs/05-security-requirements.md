@@ -1,6 +1,6 @@
 # Security and privacy requirements
 - UK GDPR, data minimisation, transparent privacy notices, retention/deletion process and consent for public photos/player profiles; extra care for minors and safeguarding.
-- Supabase Auth and secure sessions; canonical application roles are `super_admin`, `moderator`, `secretary`, `captain` and `member`. Visitor is unauthenticated; editor/treasurer capabilities require a separately authorised future design and are not implicit current roles.
+- Supabase Auth and secure sessions; current application roles are `super_admin`, `platform_admin` (partly implemented), `moderator`, `secretary`, `captain` and `member`; `club_admin` is planned. See the [role model](08-decision-register.md#23-administrator-role-model-and-multi-club-direction--2026-12-29) for target roles and limitations. Visitor is unauthenticated; editor/treasurer capabilities require a separately authorised future design and are not implicit current roles.
 - Enforce club-scoped API authorisation and PostgreSQL RLS; automated negative cross-tenant tests.
 - No credentials or real member/payment data in source, prompts or synthetic fixtures; secrets in managed configuration.
 - Stripe webhook signature verification, idempotency, audit logging and treasurer-only bank transfer approvals.
@@ -83,6 +83,8 @@ Current foundation permission summary (permissions combine when a person holds m
 | Change junior flag; manage roles | Yes | No | No | No |
 | Sync and publish WCCL fixtures | Yes | No | Yes | No |
 | Bypass five-minute sync limit | Yes, audited | No | No | No |
+
+In the local application code, `platform_admin` matches the super administrator column for Swindon Hunters; database functions and RLS do not yet recognise its global grant. Statements below limited to super administrators are subject to the same note.
 
 This table does not grant future content-management, financial or team-season administration capabilities. Refer to the permission map and server checks for the full current role matrix.
 
